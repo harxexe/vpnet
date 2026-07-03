@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>VPNET — Tunnel Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- Login screen -->
+  <div id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-ring"><div class="brand-core"></div></div>
+        <span>VPNET</span>
+      </div>
+      <p class="login-sub">// tunnel control</p>
+      <form id="login-form">
+        <label for="password">Access key</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required autofocus />
+        <button type="submit"><span class="btn-label">Authenticate</span><span class="btn-spinner"></span></button>
+        <p id="login-error" class="error-text"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-ring small"><div class="brand-core"></div></div>
+        <span>VPNET</span>
+      </div>
+      <div class="topbar-right">
+        <span class="server-key" id="server-pubkey" title="Server public key"></span>
+        <button id="logout-btn" class="ghost-btn">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel add-panel" style="--delay: 0">
+        <form id="add-form">
+          <input type="text" id="new-client-name" placeholder="New device name — e.g. ali-iphone" maxlength="32" required />
+          <button type="submit"><span class="btn-label">+ Add client</span><span class="btn-spinner"></span></button>
+        </form>
+        <p id="add-error" class="error-text"></p>
+      </section>
+
+      <section class="panel" style="--delay: 1">
+        <div class="panel-head">
+          <h2>Peers</h2>
+          <span id="peer-count" class="muted"></span>
+        </div>
+        <div id="loading-state" class="skeleton-wrap">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+        <div id="empty-state" class="empty-state hidden">
+          <p>No devices yet.</p>
+          <p class="muted">Add your first client above to generate a config and QR code.</p>
+        </div>
+        <div id="client-table"></div>
+      </section>
+
+      <footer class="app-footer">VPNET · built by 👁️ Harx</footer>
+    </main>
+  </div>
+
+  <!-- QR modal -->
+  <div id="qr-modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="qr-close">&times;</button>
+      <h3 id="qr-title"></h3>
+      <img id="qr-image" alt="WireGuard client QR code" />
+      <p class="muted">Scan with the WireGuard app, or download the config file.</p>
+      <div class="modal-actions">
+        <a id="qr-download" class="primary-btn" download>Download .conf</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
